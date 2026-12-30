@@ -1,8 +1,8 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Request, type Response } from "express";
-import { globalErrorHandler } from "./errors/global-error-handler";
-import { sendResponse } from "./utils/send-response";
+import { globalErrorHandler } from "@/errors/global-error-handler";
+import { sendResponse } from "@/utils/send-response";
 
 export const app = express();
 
