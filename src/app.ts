@@ -2,6 +2,7 @@ import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Request, type Response } from "express";
 import { globalErrorHandler } from "@/errors/global-error-handler";
+import { userRoutes } from "@/modules/users/user.routes";
 import { sendResponse } from "@/utils/send-response";
 
 export const app = express();
@@ -23,6 +24,7 @@ app.get("/", (_req: Request, res: Response) => {
 		author: "PH",
 	});
 });
+app.use("/api/users", userRoutes);
 
 // 404 Not Found Handler
 app.use((req: Request, res: Response) => {
