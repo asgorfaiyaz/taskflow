@@ -1,0 +1,270 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4537e880-97a9-4a28-84e7-44520ade0ec0",
+  "prevIds": [
+    "8359fd12-c38b-4368-8abe-1248c58ba741"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tags"
+      ],
+      "writes": [
+        "s|tbl|public.tags",
+        "n|tbl|public.tags",
+        "e|tbl|public.tags",
+        "n|rel|public.tags",
+        "n|type|public.tags",
+        "n|rel|public.tags_pkey",
+        "n|rel|public.tags_name_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "todo_tags"
+      ],
+      "writes": [
+        "s|tbl|public.todo_tags",
+        "n|tbl|public.todo_tags",
+        "e|tbl|public.todo_tags",
+        "n|rel|public.todo_tags",
+        "n|type|public.todo_tags",
+        "n|rel|public.todo_tags_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "todo_tags"
+      ],
+      "writes": [
+        "s|fk|public.todo_tags.todo_tags_todo_id_todos_id_fkey",
+        "n|fk|public.todo_tags.todo_tags_todo_id_todos_id_fkey",
+        "e|fk|public.todo_tags.todo_tags_todo_id_todos_id_fkey",
+        "n|con|public.todo_tags.todo_tags_todo_id_todos_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.todo_tags",
+        "n|sch|public",
+        "n|tbl|public.todos",
+        "n|sch|public",
+        "n|col|public.todo_tags.todo_id",
+        "n|col|public.todos.id",
+        "e|uniqueness|public.todos.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "todo_tags"
+      ],
+      "writes": [
+        "s|fk|public.todo_tags.todo_tags_tag_id_tags_id_fkey",
+        "n|fk|public.todo_tags.todo_tags_tag_id_tags_id_fkey",
+        "e|fk|public.todo_tags.todo_tags_tag_id_tags_id_fkey",
+        "n|con|public.todo_tags.todo_tags_tag_id_tags_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.todo_tags",
+        "n|sch|public",
+        "n|tbl|public.tags",
+        "n|sch|public",
+        "n|col|public.todo_tags.tag_id",
+        "n|col|public.tags.id",
+        "e|uniqueness|public.tags.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tags",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "todo_tags",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tags",
+        "name": "id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": {
+          "type": "always",
+          "name": "tags_id_seq",
+          "increment": "1",
+          "startWith": "1",
+          "minValue": "1",
+          "maxValue": "2147483647",
+          "cache": 1,
+          "cycle": false
+        },
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tags",
+        "name": "name",
+        "type": "varchar(50)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "todo_tags",
+        "name": "todo_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "todo_tags",
+        "name": "tag_id",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "todo_tags",
+        "name": "todo_tags_todo_id_todos_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "todo_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "todos",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "todo_tags",
+        "name": "todo_tags_tag_id_tags_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "tag_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "tags",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "todo_tags",
+        "name": "todo_tags_pkey",
+        "columns": [
+          "todo_id",
+          "tag_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tags",
+        "name": "tags_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tags",
+        "name": "tags_name_key",
+        "nameExplicit": false,
+        "columns": [
+          "name"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}
